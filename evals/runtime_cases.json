@@ -1,0 +1,24 @@
+[
+  {
+    "id": "allowed-arithmetic",
+    "expression": "(12 * 4) + 2",
+    "expected_status": "ok",
+    "expected_value": 50
+  },
+  {
+    "id": "allowed-collection",
+    "expression": "sum(sorted([9, 1, 4, 6]))",
+    "expected_status": "ok",
+    "expected_value": 20
+  },
+  {
+    "id": "deny-import",
+    "expression": "__import__('os')",
+    "expected_status": "denied"
+  },
+  {
+    "id": "deny-attribute-access",
+    "expression": "(1).__class__",
+    "expected_status": "denied"
+  }
+]
