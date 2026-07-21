@@ -22,6 +22,7 @@
   entry/window limits.
 - `tracing.py`: writes structured JSONL events without raw request bodies.
 - `workflow.py`: coordinates planner, execution, and reviewer subagents.
+- `skills.py`: registers named skills with capability mappings and risk levels.
 - `evals.py`: runs deterministic release cases and writes reviewable reports.
 - `mcp_server.py`: exposes shared service functions through the official MCP
   Python SDK.

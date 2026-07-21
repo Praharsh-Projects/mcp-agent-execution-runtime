@@ -71,6 +71,18 @@ class RuntimeTest(unittest.TestCase):
         self.assertEqual(result["execution"]["status"], "denied")
         self.assertEqual(result["review"]["decision"], "blocked")
 
+    def test_skill_registry_is_declarative_and_unique(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            skills = RuntimeService(directory).list_runtime_skills()["skills"]
+        self.assertEqual(
+            {skill["name"] for skill in skills},
+            {"bounded-calculation", "session-recall", "document-request"},
+        )
+        self.assertEqual(
+            next(skill for skill in skills if skill["name"] == "bounded-calculation")["risk_level"],
+            "restricted",
+        )
+
     def test_eval_cases_pass_quality_gate(self) -> None:
         cases_path = Path(__file__).parents[1] / "evals" / "runtime_cases.json"
         summary = run_cases(load_cases(cases_path))

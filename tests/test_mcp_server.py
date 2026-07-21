@@ -36,7 +36,12 @@ class McpServerTest(unittest.TestCase):
             tool_names, response_text = asyncio.run(scenario(directory))
         self.assertEqual(
             set(tool_names),
-            {"run_agent_workflow", "run_bounded_python", "get_session_context"},
+            {
+                "run_agent_workflow",
+                "run_bounded_python",
+                "get_session_context",
+                "list_runtime_skills",
+            },
         )
         self.assertIn('"value": 42', response_text)
 

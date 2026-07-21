@@ -27,3 +27,6 @@ class RuntimeService:
 
     def get_session_context(self, session_id: str, limit: int = 8) -> dict[str, Any]:
         return {"session_id": session_id, "entries": self.memory.get_context(session_id, limit=limit)}
+
+    def list_runtime_skills(self) -> dict[str, Any]:
+        return {"skills": self.workflow.skills.list()}

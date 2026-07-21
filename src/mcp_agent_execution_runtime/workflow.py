@@ -7,6 +7,7 @@ from typing import Any
 
 from .memory import ContextStore
 from .sandbox import SandboxExecutor
+from .skills import SkillRegistry, default_skill_registry
 from .tracing import JsonlTracer
 
 
@@ -18,17 +19,23 @@ class WorkflowPlan:
 
 
 class PlannerSubagent:
+    def __init__(self, skills: SkillRegistry) -> None:
+        self.skills = skills
+
     def plan(self, request: str) -> WorkflowPlan:
         cleaned = request.strip()
         if cleaned.lower().startswith("calculate:"):
+            skill = self.skills.get("bounded-calculation")
             return WorkflowPlan(
-                "bounded_python",
+                skill.capability,
                 "Request contains an explicit calculation",
                 cleaned.split(":", 1)[1].strip(),
             )
         if cleaned.lower().startswith("recall"):
-            return WorkflowPlan("memory_lookup", "Request asks for bounded session context", cleaned)
-        return WorkflowPlan("document", "No executable capability is required", cleaned)
+            skill = self.skills.get("session-recall")
+            return WorkflowPlan(skill.capability, "Request asks for bounded session context", cleaned)
+        skill = self.skills.get("document-request")
+        return WorkflowPlan(skill.capability, "No executable capability is required", cleaned)
 
 
 class ExecutionSubagent:
@@ -59,7 +66,8 @@ class WorkflowOrchestrator:
         self.memory = memory
         self.sandbox = sandbox
         self.tracer = tracer
-        self.planner = PlannerSubagent()
+        self.skills = default_skill_registry()
+        self.planner = PlannerSubagent(self.skills)
         self.executor = ExecutionSubagent(sandbox, memory)
         self.reviewer = ReviewerSubagent()
 

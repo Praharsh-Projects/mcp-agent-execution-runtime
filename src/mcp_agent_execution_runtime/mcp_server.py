@@ -51,6 +51,12 @@ def get_session_context(
     return _service(runtime_dir).get_session_context(session_id=session_id, limit=limit)
 
 
+@server.tool()
+def list_runtime_skills(runtime_dir: str = DEFAULT_RUNTIME_DIR) -> dict[str, Any]:
+    """List declarative skills with their mapped capability and risk level."""
+    return _service(runtime_dir).list_runtime_skills()
+
+
 def main() -> None:
     server.run(transport="stdio")
 

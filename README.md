@@ -8,8 +8,10 @@ memory, and execution decision can be tested without a hosted model.
 ## What it implements
 
 - Official stdio Model Context Protocol server built with the MCP Python SDK.
-- Three tools: `run_agent_workflow`, `run_bounded_python`, and
-  `get_session_context`.
+- Four tools: `run_agent_workflow`, `run_bounded_python`,
+  `get_session_context`, and `list_runtime_skills`.
+- Declarative skill registry mapping named skills to capabilities and risk
+  levels without duplicating execution logic.
 - Role-separated planner, execution, and reviewer subagents coordinated by a
   workflow orchestrator.
 - Expression-only Python execution in an isolated child interpreter with AST
@@ -33,6 +35,7 @@ flowchart LR
   D --> E["Planner subagent"]
   D --> F["Execution subagent"]
   D --> G["Reviewer subagent"]
+  D --> L["Declarative skill registry"]
   F --> H["Bounded Python child process"]
   D --> I["SQLite session memory"]
   C --> J["JSONL trace recorder"]
