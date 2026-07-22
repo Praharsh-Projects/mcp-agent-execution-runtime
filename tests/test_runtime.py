@@ -76,7 +76,7 @@ class RuntimeTest(unittest.TestCase):
             skills = RuntimeService(directory).list_runtime_skills()["skills"]
         self.assertEqual(
             {skill["name"] for skill in skills},
-            {"bounded-calculation", "session-recall", "document-request"},
+            {"bounded-calculation", "session-recall", "document-request", "sdlc-change-review"},
         )
         self.assertEqual(
             next(skill for skill in skills if skill["name"] == "bounded-calculation")["risk_level"],

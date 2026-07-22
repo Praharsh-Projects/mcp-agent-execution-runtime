@@ -1,0 +1,34 @@
+[
+  {
+    "id": "auth-change-selects-tests",
+    "patch": "diff --git a/src/auth.py b/src/auth.py\n--- a/src/auth.py\n+++ b/src/auth.py\n@@ -1 +1 @@\n-old\n+new",
+    "context_files": {"src/auth.py": "def authorize(user): return user.is_admin"},
+    "available_tests": ["tests/test_auth.py", "tests/test_orders.py"],
+    "expected_risks": ["security-sensitive-change"],
+    "expected_tests": ["tests/test_auth.py"]
+  },
+  {
+    "id": "workflow-change-flags-delivery",
+    "patch": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -1 +1 @@\n-old\n+new",
+    "context_files": {".github/workflows/ci.yml": "name: ci"},
+    "available_tests": [],
+    "expected_risks": ["delivery-configuration-change"],
+    "expected_tests": []
+  },
+  {
+    "id": "model-change-selects-model-tests",
+    "patch": "diff --git a/src/model.py b/src/model.py\n--- a/src/model.py\n+++ b/src/model.py\n@@ -1 +1 @@\n-old\n+new",
+    "context_files": {"src/model.py": "class Model: pass", "tests/test_model.py": "def test_model(): pass"},
+    "available_tests": ["tests/test_model.py"],
+    "expected_risks": ["data-contract-change"],
+    "expected_tests": ["tests/test_model.py"]
+  },
+  {
+    "id": "documentation-change-remains-bounded",
+    "patch": "diff --git a/docs/runbook.md b/docs/runbook.md\n--- a/docs/runbook.md\n+++ b/docs/runbook.md\n@@ -1 +1 @@\n-old\n+new",
+    "context_files": {"docs/runbook.md": "Run the service with the approved configuration."},
+    "available_tests": ["tests/test_runtime.py"],
+    "expected_risks": [],
+    "expected_tests": []
+  }
+]

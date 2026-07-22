@@ -27,6 +27,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Evaluation quality gate
         run: mcp-agent-runtime eval --cases evals/runtime_cases.json --report-dir reports
+      - name: SDLC review quality gate
+        run: mcp-agent-runtime sdlc-eval --cases evals/sdlc_review_cases.json --report-dir reports
 
   container:
     runs-on: ubuntu-latest
@@ -45,3 +47,14 @@ jobs:
           --cpus 0.5
           mcp-agent-execution-runtime
           eval --cases evals/runtime_cases.json --report-dir /tmp/reports
+      - name: Run SDLC review evaluation in container
+        run: >-
+          docker run --rm
+          --network none
+          --read-only
+          --tmpfs /tmp:rw,noexec,nosuid,size=64m
+          --pids-limit 64
+          --memory 256m
+          --cpus 0.5
+          mcp-agent-execution-runtime
+          sdlc-eval --cases evals/sdlc_review_cases.json --report-dir /tmp/reports
