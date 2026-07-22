@@ -60,4 +60,12 @@ def default_skill_registry() -> SkillRegistry:
             risk_level="low",
         )
     )
+    registry.register(
+        SkillDefinition(
+            name="sdlc-change-review",
+            description="Build bounded change context, identify risk, map tests, and draft review documentation.",
+            capability="sdlc_review",
+            risk_level="moderate",
+        )
+    )
     return registry

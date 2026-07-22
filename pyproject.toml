@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-agent-execution-runtime"
-version = "1.0.0"
-description = "MCP runtime with bounded Python execution, session memory, role-separated workflows, traces, and evaluation gates."
+version = "1.1.0"
+description = "MCP runtime with bounded execution, context-aware SDLC review, session memory, traces, and evaluation gates."
 requires-python = ">=3.10"
 dependencies = [
   "mcp>=1.27,<2",

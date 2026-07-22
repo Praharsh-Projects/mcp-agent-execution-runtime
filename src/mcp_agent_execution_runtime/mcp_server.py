@@ -57,6 +57,27 @@ def list_runtime_skills(runtime_dir: str = DEFAULT_RUNTIME_DIR) -> dict[str, Any
     return _service(runtime_dir).list_runtime_skills()
 
 
+@server.tool()
+def review_sdlc_change(
+    patch: str,
+    context_files: dict[str, str],
+    available_tests: list[str],
+    objective: str = "Review the change for correctness, test coverage, and documentation impact.",
+    context_budget_chars: int = 6_000,
+    use_llm: bool = False,
+    runtime_dir: str = DEFAULT_RUNTIME_DIR,
+) -> dict[str, Any]:
+    """Build bounded repository context, map tests, and optionally request an evidence-cited LLM review."""
+    return _service(runtime_dir).review_sdlc_change(
+        patch=patch,
+        context_files=context_files,
+        available_tests=available_tests,
+        objective=objective,
+        context_budget_chars=context_budget_chars,
+        use_llm=use_llm,
+    )
+
+
 def main() -> None:
     server.run(transport="stdio")
 
